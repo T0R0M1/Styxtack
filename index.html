@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Styxtack</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+JP:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./stones.css">
+    <link rel="stylesheet" href="./cards.css">
+</head>
+
+<body>
+
+    <div id="game">
+        <div class="mountains">
+            <div class="mountain"></div>
+            <div class="mountain"></div>
+            <div class="mountain"></div>
+        </div>
+
+        <div id="titleScreen" class="game-title visible">
+            <span class="title-name">Styxtack</span>
+            <button id="howToButton" class="action-button how-to-button" type="button">遊び方</button>
+        </div>
+
+        <div id="howToOverlay" class="how-to-overlay" role="dialog" aria-modal="true" aria-labelledby="howToTitle"
+            hidden>
+            <div class="how-to-dialog">
+                <h2 id="howToTitle">遊び方</h2>
+                <p>流れてくる石をタップして、石を積み上げよう。</p>
+                <p>金棒を取ると体を乗っ取られ、積み上げた石を壊してしまう。</p>
+            </div>
+        </div>
+
+        <div id="towerArea">
+            <div id="tower"></div>
+        </div>
+
+        <div id="heightDisplay" aria-label="0 cm"><span id="heightDisplayNumber">0</span><span
+                class="height-display-unit">cm</span></div>
+
+        <div id="river">
+            <div class="river-line" style="top:22%; animation-delay:-1s;"></div>
+            <div class="river-line" style="top:55%; animation-delay:-2s;"></div>
+            <div class="river-line" style="top:78%; animation-delay:-.5s;"></div>
+        </div>
+
+        <div id="resultScreen">
+            <div class="result-content">
+                <div id="resultTowerFrame">
+                    <div class="result-height-group" id="resultHeightGroup">
+                        <p class="result-height" id="resultHeight">0 cm</p>
+                        <p class="result-record" id="resultRecord">
+                            <span id="resultRecordLabel"></span>
+                            <span class="result-record-divider" aria-hidden="true"></span>
+                            <span id="resultRecordValue" class="result-record-value"></span>
+                        </p>
+                    </div>
+                    <div id="resultTower"></div>
+                    <div class="result-actions">
+                        <button class="action-button" id="resultRestart">もう一度積む</button>
+                        <button class="action-button share-button" id="resultShare" disabled>共有（準備中）</button>
+                    </div>
+                </div>
+                <p class="result-comparison" id="resultComparison"></p>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+</body>
+
+</html>

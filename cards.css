@@ -1,0 +1,160 @@
+.card {
+    position: absolute;
+    z-index: 3;
+    display: grid;
+    place-items: center;
+    width: max(56px, calc(64px * var(--game-scale, 1)), calc(var(--card-width) * var(--game-scale, 1)));
+    height: max(56px, calc(64px * var(--game-scale, 1)), calc(var(--card-height) * var(--game-scale, 1)));
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    user-select: none;
+    transform: rotate(var(--rotation, 0deg));
+    transition: filter .12s, transform .12s;
+}
+
+.card:hover {
+    filter: brightness(1.12);
+    transform: rotate(0deg) translateY(calc(-3px * var(--game-scale, 1)));
+}
+
+.card:active {
+    transform: scale(.95);
+}
+
+.card.kanabou-picked {
+    z-index: 20;
+    pointer-events: none;
+    animation: kanabouPicked .82s cubic-bezier(.2, .75, .3, 1) both;
+}
+
+@keyframes kanabouPicked {
+    0% {
+        transform: rotate(var(--rotation, 0deg)) scale(1);
+        filter: brightness(1);
+        opacity: 1;
+    }
+
+    30%,
+    65% {
+        transform: rotate(0) scale(2.6);
+        filter: brightness(1.7);
+        opacity: 1;
+    }
+
+    100% {
+        transform: rotate(0) scale(3.2);
+        filter: brightness(1.9);
+        opacity: 0;
+    }
+}
+
+.card:focus-visible {
+    outline: calc(2px * var(--game-scale, 1)) solid #eee9df;
+    outline-offset: calc(2px * var(--game-scale, 1));
+}
+
+.card-stone {
+    pointer-events: none;
+}
+
+.card-type-kanabou {
+    --card-width: 180px;
+    --card-height: 44px;
+}
+
+.kanabou-shape {
+    position: relative;
+    display: block;
+    width: calc(180px * var(--game-scale, 1));
+    height: calc(44px * var(--game-scale, 1));
+}
+
+.kanabou-handle {
+    position: absolute;
+    left: 2%;
+    top: 40%;
+    width: 73%;
+    height: 20%;
+    border-radius: 999px;
+    background: #080808;
+}
+
+.kanabou-handle-wrap {
+    position: absolute;
+    left: 34%;
+    top: 5%;
+    width: 38%;
+    height: 90%;
+    border-radius: 999px;
+    background: #080808;
+}
+
+.kanabou-pommel {
+    position: absolute;
+    left: 0;
+    top: 15%;
+    width: 10%;
+    height: 70%;
+    border-radius: 50%;
+    background: #080808;
+}
+
+.kanabou-head {
+    position: absolute;
+    left: 64%;
+    top: 0;
+    width: 36%;
+    height: 100%;
+}
+
+.kanabou-head-body {
+    position: absolute;
+    inset: 30% 0;
+    border-radius: 35% 50% 50% 35%;
+    background: #080808;
+}
+
+.kanabou-spike {
+    position: absolute;
+    left: var(--spike-position);
+    width: 28%;
+    height: 43%;
+    background: #080808;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.kanabou-spike-top {
+    top: 0;
+}
+
+.kanabou-spike-bottom {
+    bottom: 0;
+    transform: rotate(180deg);
+}
+
+.pickup-label {
+    position: absolute;
+    z-index: 5;
+    color: #fff1cf;
+    font-size: max(12px, calc(14px * var(--game-scale, 1)));
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    text-shadow: 0 1px 5px #000;
+    pointer-events: none;
+    animation: pickupMessage .9s ease-out forwards;
+}
+
+@keyframes pickupMessage {
+    from {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    to {
+        opacity: 0;
+        transform: translateY(calc(-24px * var(--game-scale, 1)));
+    }
+}

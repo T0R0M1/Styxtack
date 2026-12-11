@@ -1,0 +1,82 @@
+/* 石 */
+.stone {
+    position: relative;
+    flex: 0 0 auto;
+    width: calc(var(--stone-width, 70px) * var(--game-scale, 1));
+    height: calc(var(--stone-height, 30px) * var(--game-scale, 1));
+    margin-top: calc(-3px * var(--game-scale, 1));
+    background: var(--stone-color, #77736d);
+    clip-path: polygon(8% 30%, 18% 10%, 38% 2%, 57% 5%,
+            76% 12%, 94% 27%, 100% 56%,
+            88% 83%, 67% 96%, 42% 91%,
+            19% 100%, 0 69%);
+    filter: drop-shadow(0 calc(3px * var(--game-scale, 1)) calc(2px * var(--game-scale, 1)) #0009);
+}
+
+#tower .stone {
+    width: calc(
+        var(--stone-width, 70px) *
+        var(--game-scale, 1) *
+        var(--tower-width-scale, 1)
+    );
+    height: calc(
+        var(--stone-height, 30px) *
+        var(--game-scale, 1) *
+        var(--tower-height-scale, .1)
+    );
+    margin-top: calc(
+        -3px *
+        var(--game-scale, 1) *
+        var(--tower-height-scale, .1)
+    );
+    filter: drop-shadow(
+        0
+        calc(3px * var(--game-scale, 1) * var(--tower-height-scale, .1))
+        calc(2px * var(--game-scale, 1) * var(--tower-height-scale, .1))
+        #0009
+    );
+}
+
+#tower .stone::after {
+    bottom: calc(2px * var(--game-scale, 1) * var(--tower-height-scale, .1));
+    height: calc(6px * var(--game-scale, 1) * var(--tower-height-scale, .1));
+    filter: blur(calc(3px * var(--game-scale, 1) * var(--tower-height-scale, .1)));
+}
+
+.stone::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #fff;
+    opacity: .12;
+    clip-path: polygon(8% 30%, 18% 10%, 38% 2%, 57% 5%,
+            76% 12%, 94% 27%, 100% 56%,
+            60% 43%, 30% 50%, 0 69%);
+}
+
+.stone::after {
+    content: "";
+    position: absolute;
+    left: 12%;
+    right: 12%;
+    bottom: calc(2px * var(--game-scale, 1));
+    height: calc(6px * var(--game-scale, 1));
+    background: #171615;
+    opacity: .25;
+    border-radius: 50%;
+    filter: blur(calc(3px * var(--game-scale, 1)));
+}
+
+#resultTower .stone {
+    flex: 0 0 auto;
+    filter: none;
+    width: calc(
+        var(--stone-width, 70px) *
+        var(--game-scale, 1)
+    );
+    margin-top: calc(-3px * var(--game-scale, 1));
+}
+
+#resultTower .stone::after {
+    display: none;
+}
