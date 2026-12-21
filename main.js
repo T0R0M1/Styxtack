@@ -298,7 +298,7 @@ function fitResultActions() {
 }
 
 function getShareText() {
-    return `賽の河原で${totalHeight}cm石を積んだ！\n#Styxtack`;
+    return `賽の河原で${totalHeight}cm石を積んだ！\n#Styxtack\n\nt0r0m1.github.io/Styxtack/`;
 }
 
 function createShareImage() {
