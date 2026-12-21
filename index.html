@@ -65,10 +65,42 @@
                     <div id="resultTower"></div>
                     <div class="result-actions">
                         <button class="action-button" id="resultRestart">もう一度積む</button>
-                        <button class="action-button share-button" id="resultShare" disabled>共有（準備中）</button>
+                        <button class="action-button share-button" id="resultShare" type="button"
+                            aria-expanded="false" aria-controls="shareDialog">共有</button>
                     </div>
                 </div>
                 <p class="result-comparison" id="resultComparison"></p>
+            </div>
+        </div>
+
+        <div id="shareDialog" class="share-overlay" role="dialog" aria-modal="true"
+            aria-labelledby="shareTitle" hidden>
+            <div class="share-dialog">
+                <h2 id="shareTitle">共有</h2>
+                <div class="share-options">
+                    <div class="share-text-actions">
+                        <button class="share-option share-option-x" id="shareToX" type="button">
+                            <span>TwitterもといXに投稿</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M14 4h6v6M20 4l-9 9M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+                            </svg>
+                        </button>
+                        <div class="share-option-row">
+                            <p class="share-message" id="shareMessage"></p>
+                            <button class="share-icon-button" id="copyShareText" type="button"
+                                aria-label="文面をコピー" title="コピー">
+                                <svg viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M8 8V5a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-3M5 8h10a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z" />
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="share-image-action">
+                        <img id="shareImagePreview" alt="今回の結果の共有画像">
+                        <button class="share-option" id="copyShareImage" type="button">画像をコピー</button>
+                    </div>
+                </div>
+                <p class="share-status" id="shareStatus" role="status" aria-live="polite"></p>
             </div>
         </div>
     </div>
